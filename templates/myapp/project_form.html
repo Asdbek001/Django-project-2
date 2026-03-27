@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Loyihani tahrirlash</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+        }
+        .form-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        h2 { color: #38bdf8; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #94a3b8; }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: white;
+            box-sizing: border-box;
+        }
+        .btn-save {
+            background: #38bdf8;
+            color: #0f172a;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn-cancel {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #94a3b8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h2>✏️ Loyihani tahrirlash</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Loyiha nomi:</label>
+                <input type="text" name="title" value="{{ project.title }}">
+            </div>
+            <div class="form-group">
+                <label>Muallif:</label>
+                <input type="text" name="owner_name" value="{{ project.owner_name }}">
+            </div>
+            <div class="form-group">
+                <label>Qisqa ma'lumot:</label>
+                <textarea name="short_info" rows="4">{{ project.short_info }}</textarea>
+            </div>
+            <div class="form-group">
+                <label>Rasm yuklash:</label>
+                <input type="file" name="image">
+            </div>
+            <button type="submit" class="btn-save">O'zgarishlarni saqlash</button>
+            <a href="{% url 'project_list' %}" class="btn-cancel">Bekor qilish</a>
+        </form>
+    </div>
+</body>
+</html>

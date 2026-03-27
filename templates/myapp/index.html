@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Mening Loyihalarim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --accent-color: #38bdf8;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --danger-color: #f87171;
+            --warning-color: #fbbf24;
+        }
+
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-main); 
+            font-family: 'Inter', sans-serif; 
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 20px;
+        }
+
+        h1 {
+            font-weight: 600;
+            letter-spacing: -1px;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .container { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+            gap: 30px; 
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 450px; /* Kartochka balandligini bir xil qildik */
+        }
+
+        .card:hover { 
+            transform: translateY(-8px); 
+            border-color: var(--accent-color);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #1e293b;
+        }
+
+        .card img { 
+            width: 100%; 
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 15px 5px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Elementlarni teng taqsimlaydi */
+        }
+
+        .owner-tag {
+            font-size: 0.75rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        h3 { 
+            margin: 5px 0; 
+            font-size: 1.3rem;
+            color: var(--text-main);
+        }
+
+        .short-info { 
+            color: var(--text-dim); 
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* --- TUGMALAR PANELI --- */
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border: 1px solid transparent;
+        }
+
+        .btn-detail {
+            grid-column: 1 / -1; /* To'liq kenglik */
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+            border-color: rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-detail:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        .btn-edit {
+            background: rgba(251, 191, 36, 0.1);
+            color: var(--warning-color);
+            border-color: rgba(251, 191, 36, 0.2);
+        }
+
+        .btn-edit:hover {
+            background: var(--warning-color);
+            color: var(--bg-color);
+        }
+
+        .btn-delete {
+            background: rgba(248, 113, 113, 0.1);
+            color: var(--danger-color);
+            border-color: rgba(248, 113, 113, 0.2);
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-delete:hover {
+            background: var(--danger-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mening Loyihalarim</h1>
+        <p style="color: var(--text-dim);">Djangoda yaratilgan ishlar to'plami.</p>
+    </header>
+
+    <div class="container">
+        {% for project in projects %}
+        <div class="card">
+            <div class="card-img-container">
+                {% if project.image %}
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                {% else %}
+                    <div style="height:100%; display:flex; align-items:center; justify-content:center; color:#475569;">📷</div>
+                {% endif %}
+            </div>
+
+            <div class="card-content">
+                <div>
+                    <div class="owner-tag">👤 {{ project.owner_name }}</div>
+                    <h3>{{ project.title }}</h3>
+                    <p class="short-info">{{ project.short_info }}</p>
+                </div>
+
+                <div class="card-actions">
+                    <a href="{% url 'project_detail' project.id %}" class="btn btn-detail">
+                        🔍 Batafsil ko'rish
+                    </a>
+                    
+                    <a href="{% url 'project_update' project.id %}" class="btn btn-edit">
+                        ✏️ Tahrir
+                    </a>
+
+                    <form action="{% url 'project_delete' project.id %}" method="POST" style="margin:0;" onsubmit="return confirm('O\'chirishni xohlaysizmi?')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-delete">
+                            🗑️ O'chirish
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+            <p style="text-align:center; grid-column:1/-1;">Loyihalar topilmadi.</p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
